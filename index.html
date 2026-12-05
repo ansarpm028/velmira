@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velmira – Small-batch perfume</title>
+<meta name="description" content="Six small-batch eau de parfums, poured in 50 ml bottles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#top">Velmira</a>
+  <nav>
+    <a href="#collection">Collection</a>
+    <a href="#story">Story</a>
+    <a href="#order">Order</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Velmira</h1>
+    <p class="def">Perfume, made in small batches.</p>
+    <p class="lede">Six small-batch eau de parfums, made to be noticed a moment after you’ve left the room.</p>
+    <a class="btn" href="#collection">Browse the collection</a>
+  </section>
+
+  <section id="collection" class="collection">
+    <h2>The collection</h2>
+    <p class="hint">Tap a perfume to see its notes.</p>
+
+    <details>
+      <summary><span class="name">Oud Noir</span><span class="feel">Smoky, resinous</span><span class="price">$120</span></summary>
+      <div class="notes">
+        <p><b>Top</b> Black pepper, saffron</p>
+        <p><b>Heart</b> Oud, rose</p>
+        <p><b>Base</b> Amber, leather</p>
+        <a class="btn small" href="#order" data-pick="Oud Noir">Order Oud Noir</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="name">Amber Hour</span><span class="feel">Warm, golden</span><span class="price">$110</span></summary>
+      <div class="notes">
+        <p><b>Top</b> Mandarin, cardamom</p>
+        <p><b>Heart</b> Labdanum, jasmine</p>
+        <p><b>Base</b> Vanilla, sandalwood</p>
+        <a class="btn small" href="#order" data-pick="Amber Hour">Order Amber Hour</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="name">Rose Salt</span><span class="feel">Fresh, mineral</span><span class="price">$105</span></summary>
+      <div class="notes">
+        <p><b>Top</b> Sea salt, bergamot</p>
+        <p><b>Heart</b> Damask rose</p>
+        <p><b>Base</b> Driftwood, musk</p>
+        <a class="btn small" href="#order" data-pick="Rose Salt">Order Rose Salt</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="name">Fig Smoke</span><span class="feel">Green, woody</span><span class="price">$115</span></summary>
+      <div class="notes">
+        <p><b>Top</b> Fig leaf, lemon</p>
+        <p><b>Heart</b> Cedar, birch tar</p>
+        <p><b>Base</b> Tonka, moss</p>
+        <a class="btn small" href="#order" data-pick="Fig Smoke">Order Fig Smoke</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="name">Saffron Milk</span><span class="feel">Creamy, soft</span><span class="price">$110</span></summary>
+      <div class="notes">
+        <p><b>Top</b> Saffron, pear</p>
+        <p><b>Heart</b> Warm milk, iris</p>
+        <p><b>Base</b> Benzoin, white musk</p>
+        <a class="btn small" href="#order" data-pick="Saffron Milk">Order Saffron Milk</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="name">Neroli Dust</span><span class="feel">Bright, powdery</span><span class="price">$100</span></summary>
+      <div class="notes">
+        <p><b>Top</b> Neroli, grapefruit</p>
+        <p><b>Heart</b> Orris, orange blossom</p>
+        <p><b>Base</b> Cashmeran, vetiver</p>
+        <a class="btn small" href="#order" data-pick="Neroli Dust">Order Neroli Dust</a>
+      </div>
+    </details>
+
+    <p class="fine">All eau de parfum, 50 ml. Prices in USD.</p>
+  </section>
+
+  <section id="story" class="story">
+    <h2>Why we make it small</h2>
+    <p>Every batch is mixed by hand in runs of 200 bottles. We use fewer ingredients, more of the good ones, and let each blend rest for four weeks before it’s bottled.</p>
+    <p>That’s why a spray lasts through dinner and still smells like something the next morning.</p>
+  </section>
+
+  <section id="order" class="order">
+    <h2>Place an order</h2>
+    <p>Choose a perfume and send the message. We reply within a day with payment and shipping details.</p>
+    <form id="orderForm">
+      <label>Perfume
+        <select id="pick">
+          <option>Oud Noir</option><option>Amber Hour</option><option>Rose Salt</option>
+          <option>Fig Smoke</option><option>Saffron Milk</option><option>Neroli Dust</option>
+        </select>
+      </label>
+      <label>Your name
+        <input id="who" type="text" autocomplete="name" required>
+      </label>
+      <label>Delivery city
+        <input id="city" type="text" autocomplete="address-level2" required>
+      </label>
+      <button class="btn" type="submit">Send order by email</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Velmira Perfumes</p>
+  <p>hello@your-email.com</p>
+</footer>
+
+<script>
+  // Prefill the order form when a perfume's "Order" button is tapped
+  document.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById('pick').value = a.dataset.pick;
+    });
+  });
+  // Open the visitor's email app with the order filled in
+  document.getElementById('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var body = 'Perfume: ' + pick.value + '\nName: ' + who.value + '\nCity: ' + city.value;
+    location.href = 'mailto:hello@your-email.com?subject=' +
+      encodeURIComponent('Order: ' + pick.value) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
