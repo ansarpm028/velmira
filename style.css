@@ -161,3 +161,7 @@ footer p { margin: 0; }
 .chat-chips button:hover { border-color: var(--saffron); color: var(--saffron); }
 .chat-form { display: flex; gap: 0.5rem; padding: 0.7rem 1rem; border-top: 1px solid var(--line); }
 .chat-form input { flex: 1; min-width: 0; padding: 0.55rem 0.75rem; }
+.logo,
+.hero h1 {
+  text-transform: uppercase;
+}
